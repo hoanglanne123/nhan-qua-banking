@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Rewards - Premium Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1; /* Màu tím chủ đạo */
+            --secondary: #4f46e5;
+            --dark-bg: #020617; /* Nền xanh đen sâu */
+            --card-bg: rgba(30, 41, 59, 0.7); /* Thẻ kính mờ (Glassmorphism) */
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-bg);
+            margin: 0; padding: 0; color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Hiệu ứng ánh sáng nền mờ (Glow effect) */
+        body::before {
+            content: "";
+            position: fixed; top: -10%; left: -10%; width: 40%; height: 40%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        header {
+            background: linear-gradient(to bottom, #0f172a, var(--dark-bg));
+            color: white;
+            padding: 100px 20px 140px; /* Thêm padding dưới */
+            text-align: center;
+        }
+
+        header h1 { 
+            font-size: 2.8rem; margin: 0; font-weight: 800; 
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        header p { opacity: 0.9; color: var(--text-sub); margin-top: 15px; font-size: 1.1rem; }
+
+        .container {
+            max-width: 1150px;
+            margin: -100px auto 60px; /* Đẩy lưới lên cao hơn để tạo hiệu ứng đẹp */
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px); /* Hiệu ứng kính mờ xịn xò */
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 35px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); /* Chuyển động mượt mà */
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 15px rgba(99, 102, 241, 0.2);
+        }
+
+        .bank-info { display: flex; align-items: center; margin-bottom: 25px; }
+        
+        /* ĐÃ SỬA: Container cho ảnh Logo thật */
+        .logo-box {
+            width: 60px; height: 60px;
+            background: #fff; /* Nền trắng để làm nổi bật logo ngân hàng */
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            margin-right: 18px; 
+            border: 1px solid var(--border-color);
+            overflow: hidden; /* Cắt ảnh thừa nếu có */
+            padding: 5px; /* Tạo khoảng trống nhỏ */
+            box-sizing: border-box;
+        }
+        
+        .logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain; /* Đảm bảo ảnh nằm trọn trong khung */
+        }
+
+        .bank-name h3 { margin: 0; font-size: 1.3rem; color: #fff; }
+        .bank-name p { margin: 2px 0 0; font-size: 0.85rem; color: var(--text-sub); }
+
+        .promo-badge {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171; /* Màu đỏ nhạt nổi bật trên nền tối */
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-bottom: 25px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .features {
+            margin: 0 0 30px 0;
+            padding: 0;
+            list-style: none;
+            flex-grow: 1; 
+        }
+
+        .features li {
+            font-size: 1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            color: #cbd5e1;
+        }
+
+        .features li::before {
+            content: "✦";
+            color: var(--primary);
+            margin-right: 12px;
+            font-size: 0.8rem;
+        }
+
+        .guide-btn {
+            display: block;
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.9rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .guide-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: #64748b; }
+
+        .btn-action {
+            display: block;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 18px;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-action:hover { background: var(--secondary); transform: scale(1.02); }
+
+        /* Popup hướng dẫn - Dark Edition */
+        .guide-popup {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: #1e293b; /* Nền popup tối */
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            width: 90%; max-width: 450px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        .guide-popup.active { display: block; transform: translate(-50%, -50%) scale(1); animation: fadeIn 0.3s ease; }
+        
+        .popup-close {
+            position: absolute; top: 20px; right: 20px;
+            cursor: pointer; font-size: 1.5rem; color: var(--text-sub);
+        }
+        
+        .guide-title { color: #fff; margin-top: 0; margin-bottom: 20px; }
+        
+        .guide-list {
+            margin: 0; padding-left: 20px; list-style-type: decimal;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+        .guide-list li { margin-bottom: 12px; font-size: 0.95rem; }
+
+        .popup-overlay {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75); z-index: 999;
+        }
+        .popup-overlay.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translate(-50%, -48%) scale(0.95); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        footer {
+            text-align: center; 
+            color: var(--text-sub); 
+            font-size: 0.85rem; 
+            padding: 40px; 
+            margin-top: 20px;
+        }
+        footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+        /* Tối ưu riêng cho điện thoại */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.1rem; }
+            .container { margin: -80px auto 30px; gap: 20px; }
+            .card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Premium Rewards</h1>
+    <p>Hệ thống tổng hợp ưu đãi tài chính và ngân hàng hàng đầu</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <div>
+            <div class="bank-info">
+                <div class="logo-box">
+                    <img src="https://example.com/logo-mb-bank.png" alt="MB Bank Logo">
+                </div>
+                <div class="bank-name">
+                    <h3>MB Bank</h3>
+                    <p>Ngân hàng Quân Đội</p>
+                </div>
+            </div>
+            <div class="promo-badge">Thưởng ngay 30.000đ + Số đẹp</div>
+            <ul class="features">
+                <li>Mở tài khoản số đẹp miễn phí</li>
+                <li>Hoàn tiền khi mua sắm online</li>
+                <li>Đăng ký online 100% qua eKYC</li>
+            </ul>
+        </div>
+        
+        <a href="#" class="guide-btn" onclick="openGuide('guideMB')">📄 Hướng dẫn chi tiết</a>
+        
+        <a href="LINK_AFFILIATE_CỦA_BẠN" class="btn-action">Nhận Ưu Đãi</a>
+    </div>
+
+    <div class="card">
+        <div>
+            <div class="bank-info">
+                <div class="logo-box">
+                    <img src="https://example.com/logo-cake.png" alt="Cake Logo">
+                </div>
+                <div class="bank-name">
+                    <h3>Cake by VPBank</h3>
+                    <p>Ngân hàng số Gen Z</p>
+                </div>
+            </div>
+            <div class="promo-badge">Thưởng tới 50.000đ tiền mặt</div>
+            <ul class="features">
+                <li>Không phí duy trì tài khoản</li>
+                <li>Phát hành thẻ Master Card miễn phí</li>
+                <li>Gửi tiết kiệm lãi suất cực cao</li>
+            </ul>
+        </div>
+        
+        <a href="#" class="guide-btn" onclick="openGuide('guideCake')">📄 Hướng dẫn chi tiết</a>
+        
+        <a href="LINK_AFFILIATE_CỦA_BẠN" class="btn-action">Mở App Ngay</a>
+    </div>
+
+    <div class="card">
+        <div>
+            <div class="bank-info">
+                <div class="logo-box">
+                    <img src="https://example.com/logo-tnex.png" alt="TNEX Logo">
+                </div>
+                <div class="bank-name">
+                    <h3>TNEX</h3>
+                    <p>Ngân hàng số đa tiện ích</p>
+                </div>
+            </div>
+            <div class="promo-badge">Quà tặng 150.000đ</div>
+            <ul class="features">
+                <li>Miễn mọi loại phí trọn đời</li>
+                <li>Quay số trúng quà mỗi ngày</li>
+                <li>Thanh toán hóa đơn cực nhanh</li>
+            </ul>
+        </div>
+        
+        <a href="#" class="guide-btn" onclick="openGuide('guideTNEX')">📄 Hướng dẫn chi tiết</a>
+        
+        <a href="LINK_AFFILIATE_CỦA_BẠN" class="btn-action">Khám Phá Ngay</a>
+    </div>
+</div>
+
+<footer>
+    © 2026 Financial Rewards Hub. Kết nối ưu đãi thông minh.
+    <div style="margin-top: 5px;">Hỗ trợ giải đáp: <a href="LINK_ZALO_CỦA_BẠN">Liên hệ Zalo</a></div>
+</footer>
+
+<div class="popup-overlay" id="popupOverlay"></div>
+
+<div class="guide-popup" id="guideMB">
+    <span class="popup-close" onclick="closeGuide()">&times;</span>
+    <h3 class="guide-title">Hướng dẫn MB Bank</h3>
+    <p style="font-size: 0.9rem; color: #f87171; font-weight: 600; margin-bottom: 15px;">*Lưu ý: Không dùng sim rác, sim mới kích hoạt*</p>
+    <ol class="guide-list">
+        <li>Bấm nút "Nhận Ưu Đãi" để chuyển đến cửa hàng ứng dụng.</li>
+        <li>Tải app, mở App và thực hiện các bước đăng ký.</li>
+        <li>Chụp ảnh CCCD mặt trước, mặt sau rõ nét, không lóa.</li>
+        <li>Định danh khuôn mặt theo hướng dẫn của App.</li>
+        <li>Tạo tên đăng nhập, mật khẩu, chọn tài khoản số đẹp.</li>
+        <li>Hoàn tất. Thưởng 30k được duyệt sau 24h.</li>
+    </ol>
+</div>
+
+<div class="guide-popup" id="guideCake">
+    <span class="popup-close" onclick="closeGuide()">&times;</span>
+    <h3 class="guide-title">Hướng dẫn Cake by VPBank</h3>
+    <ol class="guide-list">
+        <li>Bấm nút "Mở App Ngay" để tải ứng dụng.</li>
+        <li>Mở App, chọn "Chưa có tài khoản? Đăng ký mới".</li>
+        <li>Nhập số điện thoại, định danh eKYC qua CCCD.</li>
+        <li>Chụp ảnh chân dung rõ nét.</li>
+        <li>Bổ sung thông tin cá nhân và tạo mật khẩu.</li>
+        <li>Hoàn tất eKYC thành công để nhận thưởng.</li>
+    </ol>
+</div>
+
+<div class="guide-popup" id="guideTNEX">
+    <span class="popup-close" onclick="closeGuide()">&times;</span>
+    <h3 class="guide-title">Hướng dẫn TNEX</h3>
+    <ol class="guide-list">
+        <li>Bấm nút "Khám Phá Ngay" để tải app.</li>
+        <li>Mở app, chọn Đăng ký mới.</li>
+        <li>Định danh eKYC (Chụp CCCD + Khuôn mặt).</li>
+        <li>Tạo mã PIN, mật khẩu đăng nhập.</li>
+        <li>Quà tặng 150k sẽ gửi vào mục Quà tặng trong App.</li>
+    </ol>
+</div>
+
+<script>
+    function openGuide(guideId) {
+        document.getElementById('popupOverlay').classList.add('active');
+        document.getElementById(guideId).classList.add('active');
+    }
+
+    function closeGuide() {
+        var popups = document.querySelectorAll('.guide-popup');
+        popups.forEach(function(p) { p.classList.remove('active'); });
+        document.getElementById('popupOverlay').classList.remove('active');
+    }
+
+    document.getElementById('popupOverlay').addEventListener('click', closeGuide);
+</script>
+
+</body>
+</html>
